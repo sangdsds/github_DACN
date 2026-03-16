@@ -1,0 +1,127 @@
+/* style.css - Phiên bản tối ưu */
+
+body {
+    background-color: #f4f6f9; /* Màu nền xám nhẹ dịu mắt hơn */
+    font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+}
+
+/* --- 1. SIDEBAR (THANH BÊN TRÁI) --- */
+.sidebar {
+    min-height: 100vh;
+    background: #343a40; /* Màu nền tối */
+    background: linear-gradient(180deg, #343a40 0%, #212529 100%); /* Hiệu ứng chuyển màu nhẹ */
+    color: #fff;
+    width: 250px;
+    flex-shrink: 0; /* Ngăn sidebar bị co lại khi màn hình nhỏ */
+    transition: all 0.3s;
+}
+
+.sidebar a {
+    color: #c2c7d0;
+    text-decoration: none;
+    padding: 12px 20px;
+    display: block;
+    border-bottom: 1px solid rgba(255,255,255,0.1);
+    transition: 0.3s;
+    font-size: 0.95rem;
+}
+
+.sidebar a:hover {
+    background-color: rgba(255,255,255,0.1);
+    color: #fff;
+    padding-left: 25px; /* Hiệu ứng đẩy chữ sang phải */
+}
+
+/* Class active để đánh dấu trang đang xem */
+.sidebar a.active {
+    background-color: #0d6efd; /* Màu xanh nổi bật */
+    color: #fff;
+    font-weight: 600;
+    border-left: 4px solid #fff; /* Thêm vạch trắng bên trái tạo điểm nhấn */
+}
+
+/* --- 2. MAIN CONTENT (NỘI DUNG CHÍNH) --- */
+.main-content {
+    padding: 25px;
+    background-color: #f4f6f9;
+    flex-grow: 1;
+    overflow-x: auto; /* Cho phép cuộn ngang nếu bảng quá rộng trên mobile */
+}
+
+/* --- 3. BẢNG DỮ LIỆU --- */
+.card {
+    border: none;
+    box-shadow: 0 0 1px rgba(0,0,0,.125), 0 1px 3px rgba(0,0,0,.2); /* Tạo bóng đổ nhẹ cho khung */
+    margin-bottom: 20px;
+}
+
+.card-header {
+    background-color: #fff;
+    border-bottom: 1px solid #f0f0f0;
+    padding: 15px 20px;
+}
+
+.table thead th {
+    background-color: #f8f9fa;
+    border-bottom: 2px solid #dee2e6;
+    text-transform: uppercase;
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: #555;
+}
+
+.table td {
+    vertical-align: middle; /* Căn giữa nội dung theo chiều dọc */
+}
+
+/* Ảnh nhỏ trong bảng (Avatar món ăn) */
+.img-thumbnail-sm {
+    /* Muốn to hay nhỏ thì sửa số ở đây */
+    width: 30px;  /* Ví dụ: 30px là rất nhỏ */
+    height: 30px; 
+    
+    /* Các thuộc tính khác giữ nguyên */
+    object-fit: cover;
+    border-radius: 4px;
+    border: 1px solid #dee2e6;
+}
+/* Nút hành động trong bảng (Sửa/Xóa) */
+.btn-action {
+    margin: 0 2px; /* Tạo khoảng cách giữa các nút */
+    transition: transform 0.2s;
+}
+
+.btn-action:hover {
+    transform: scale(1.1); /* Phóng to nhẹ khi di chuột */
+}
+
+/* --- 4. RESPONSIVE (DÀNH CHO ĐIỆN THOẠI) --- */
+@media (max-width: 768px) {
+    .d-flex {
+        flex-direction: column; /* Chuyển bố cục ngang thành dọc */
+    }
+
+    .sidebar {
+        width: 100%; /* Sidebar chiếm hết chiều rộng */
+        min-height: auto;
+    }
+
+    .sidebar a {
+        padding: 10px 15px;
+        display: inline-block; /* Để các menu nằm ngang nếu muốn, hoặc giữ block */
+        border-bottom: none;
+        border-right: 1px solid rgba(255,255,255,0.1);
+    }
+    
+    .sidebar ul {
+        display: flex;
+        overflow-x: auto; /* Cho phép cuộn ngang menu */
+        padding-bottom: 10px;
+        margin-bottom: 0;
+    }
+    
+    .sidebar a.active {
+        border-left: none;
+        border-bottom: 3px solid #fff;
+    }
+}
